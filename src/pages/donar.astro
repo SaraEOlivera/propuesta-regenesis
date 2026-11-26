@@ -19,6 +19,7 @@ const titular = donacion.transferenciaTitular.trim();
 const cuit = donacion.transferenciaCuit.trim();
 
 const metodosDisponibles = Number(mercadoPago) + Number(transferencia);
+const soloTransferencia = transferencia && !mercadoPago;
 const datosDeEjemplo = donacion.datosDeEjemplo;
 
 const whatsappColaborar = whatsappUrl(
@@ -50,9 +51,12 @@ const faqs = [
   ...(transferencia
     ? [
         {
-          question: "¿Puedo hacer una transferencia?",
-          answer:
-            "Sí. Los datos de alias y CBU están en esta página. Si tenés dudas, escribinos por WhatsApp y te acompañamos.",
+          question: soloTransferencia
+            ? "¿Cómo hago mi transferencia?"
+            : "¿Puedo hacer una transferencia?",
+          answer: soloTransferencia
+            ? "Usá el alias o el CBU de arriba, desde el home banking o la app de tu banco. Si tenés dudas, escribinos por WhatsApp y te acompañamos."
+            : "Sí. Los datos de alias y CBU están en esta página. Si tenés dudas, escribinos por WhatsApp y te acompañamos.",
         },
         {
           question: "¿Cómo confirmo mi aporte?",
@@ -116,11 +120,17 @@ const destinos = [
       <SectionHeading
         align="center"
         eyebrow="Cómo colaborar"
-        title="Elegí la opción que te resulte más simple"
+        title={
+          soloTransferencia
+            ? "Hacé tu aporte por transferencia"
+            : "Elegí la opción que te resulte más simple"
+        }
         description={
-          hayMetodo
-            ? "Estas son las opciones disponibles para colaborar. Si tenés dudas, escribinos y te acompañamos."
-            : "Estamos terminando de habilitar las donaciones online. Mientras tanto, escribinos y coordinamos una transferencia u otra forma de colaborar."
+          !hayMetodo
+            ? "Estamos terminando de habilitar las donaciones online. Mientras tanto, escribinos y coordinamos una transferencia u otra forma de colaborar."
+            : soloTransferencia
+              ? "Podés colaborar por transferencia bancaria a la cuenta de Regénesis. Si tenés dudas, escribinos y te acompañamos."
+              : "Estas son las opciones disponibles para colaborar. Si tenés dudas, escribinos y te acompañamos."
         }
         class="mb-10"
       />
@@ -186,9 +196,13 @@ const destinos = [
               <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-theme-primary-lighter/20">
                 <Icon name="clipboard" size="lg" class="text-theme-primary" />
               </div>
-              <h3 class="text-xl font-bold text-theme-text-primary">Transferencia</h3>
+              <h3 class="text-xl font-bold text-theme-text-primary">
+                {soloTransferencia ? "Transferencia bancaria" : "Transferencia"}
+              </h3>
               <p class="mt-2 flex-1 text-theme-text-secondary">
-                Si preferís transferir directamente, podés hacerlo con los siguientes datos.
+                {soloTransferencia
+                  ? "Estos son los datos de la cuenta de Regénesis. Podés transferir desde el home banking o la app de tu banco."
+                  : "Si preferís transferir directamente, podés hacerlo con los siguientes datos."}
               </p>
               <dl class="mt-6 space-y-4">
                 {alias && (
@@ -336,9 +350,11 @@ const destinos = [
       <div class="mx-auto mt-10 flex max-w-3xl items-start gap-4 rounded-2xl border border-theme-border bg-theme-surface p-5">
         <Icon name="info" size="lg" class="mt-0.5 shrink-0 text-theme-primary" />
         <p class="text-theme-text-secondary">
-          {mercadoPago
-            ? "Los pagos online se procesan en Mercado Pago. Regénesis no recibe ni almacena datos de tarjetas. Si necesitás una constancia o querés coordinar una donación de otra forma, escribinos y lo vemos juntos."
-            : "Las transferencias se hacen desde el home banking o la app de tu banco. Si necesitás una constancia o querés coordinar la donación de otra forma, escribinos y lo vemos juntos."}
+          {mercadoPago && transferencia
+            ? "Podés donar online con Mercado Pago o por transferencia bancaria. Regénesis no recibe ni almacena datos de tarjetas. Si necesitás una constancia o querés coordinar una donación de otra forma, escribinos y lo vemos juntos."
+            : mercadoPago
+              ? "Los pagos online se procesan en Mercado Pago. Regénesis no recibe ni almacena datos de tarjetas. Si necesitás una constancia o querés coordinar una donación de otra forma, escribinos y lo vemos juntos."
+              : "Las transferencias se hacen desde el home banking o la app de tu banco. Si necesitás una constancia o querés coordinar la donación de otra forma, escribinos y lo vemos juntos."}
         </p>
       </div>
     </div>
