@@ -13,8 +13,10 @@ import donarImage from "../assets/actividades/acompanamiento.jpg";
 const { mercadoPago, transferencia, hayMetodo } = donacionEstado;
 
 const alias = donacion.transferenciaAlias.trim();
-const cvu = donacion.transferenciaCvu.trim();
+const cbu = donacion.transferenciaCbu.trim();
+const banco = donacion.transferenciaBanco.trim();
 const titular = donacion.transferenciaTitular.trim();
+const cuit = donacion.transferenciaCuit.trim();
 
 const metodosDisponibles = Number(mercadoPago) + Number(transferencia);
 const datosDeEjemplo = donacion.datosDeEjemplo;
@@ -50,7 +52,7 @@ const faqs = [
         {
           question: "¿Puedo hacer una transferencia?",
           answer:
-            "Sí. Los datos de alias y CVU están en esta página. Si tenés dudas, escribinos por WhatsApp y te acompañamos.",
+            "Sí. Los datos de alias y CBU están en esta página. Si tenés dudas, escribinos por WhatsApp y te acompañamos.",
         },
         {
           question: "¿Cómo confirmo mi aporte?",
@@ -209,18 +211,18 @@ const destinos = [
                     </dd>
                   </div>
                 )}
-                {cvu && (
+                {cbu && (
                   <div>
                     <dt class="text-xs font-semibold uppercase tracking-wide text-theme-text-muted">
-                      CVU
+                      CBU
                     </dt>
                     <dd class="mt-1 flex flex-wrap items-center justify-between gap-2">
-                      <span class="break-all font-semibold text-theme-text-primary">{cvu}</span>
+                      <span class="break-all font-semibold text-theme-text-primary">{cbu}</span>
                       <button
                         type="button"
-                        data-copy-value={cvu}
-                        data-copy-label="CVU"
-                        aria-label={`Copiar el CVU ${cvu}`}
+                        data-copy-value={cbu}
+                        data-copy-label="CBU"
+                        aria-label={`Copiar el CBU ${cbu}`}
                         class="inline-flex items-center gap-1.5 rounded-full border border-theme-border px-3 py-1 text-xs font-semibold text-theme-primary transition-colors hover:border-theme-primary"
                       >
                         <Icon name="clipboard" size="sm" />
@@ -229,12 +231,40 @@ const destinos = [
                     </dd>
                   </div>
                 )}
+                {banco && (
+                  <div>
+                    <dt class="text-xs font-semibold uppercase tracking-wide text-theme-text-muted">
+                      Banco
+                    </dt>
+                    <dd class="mt-1 font-semibold text-theme-text-primary">{banco}</dd>
+                  </div>
+                )}
                 {titular && (
                   <div>
                     <dt class="text-xs font-semibold uppercase tracking-wide text-theme-text-muted">
                       Titular
                     </dt>
                     <dd class="mt-1 font-semibold text-theme-text-primary">{titular}</dd>
+                  </div>
+                )}
+                {cuit && (
+                  <div>
+                    <dt class="text-xs font-semibold uppercase tracking-wide text-theme-text-muted">
+                      CUIT
+                    </dt>
+                    <dd class="mt-1 flex flex-wrap items-center justify-between gap-2">
+                      <span class="break-all font-semibold text-theme-text-primary">{cuit}</span>
+                      <button
+                        type="button"
+                        data-copy-value={cuit}
+                        data-copy-label="CUIT"
+                        aria-label={`Copiar el CUIT ${cuit}`}
+                        class="inline-flex items-center gap-1.5 rounded-full border border-theme-border px-3 py-1 text-xs font-semibold text-theme-primary transition-colors hover:border-theme-primary"
+                      >
+                        <Icon name="clipboard" size="sm" />
+                        Copiar
+                      </button>
+                    </dd>
                   </div>
                 )}
               </dl>

@@ -165,15 +165,25 @@ content:
         type: string
         description: Opcional. Si se completa, se muestra como alternativa de donación.
 
-      - name: transferenciaCvu
-        label: CVU para transferencias
+      - name: transferenciaCbu
+        label: CBU para transferencias
         type: string
         description: Opcional. Si se completa, se muestra como alternativa de donación.
+
+      - name: transferenciaBanco
+        label: Banco
+        type: string
+        description: Nombre del banco donde está la cuenta (por ejemplo, Banco Santander).
 
       - name: transferenciaTitular
         label: Titular de la cuenta
         type: string
         description: Nombre de la asociación o titular que aparece en la cuenta de destino.
+
+      - name: transferenciaCuit
+        label: CUIT
+        type: string
+        description: CUIT de la organización, con guiones (por ejemplo, 30-71707922-8).
 
       - name: datosDeEjemplo
         label: Datos de ejemplo

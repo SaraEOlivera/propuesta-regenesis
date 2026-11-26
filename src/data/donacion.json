@@ -1,8 +1,10 @@
 {
   "activa": false,
   "mercadoPagoUrl": "",
-  "transferenciaAlias": "REGENESIS.EJEMPLO",
-  "transferenciaCvu": "0000003100000000000000",
-  "transferenciaTitular": "Asociación Civil Regénesis",
-  "datosDeEjemplo": true
+  "transferenciaAlias": "REGENESIS.ASOC.CIVIL",
+  "transferenciaCbu": "0720332720000000633404",
+  "transferenciaBanco": "Banco Santander",
+  "transferenciaTitular": "REGENESIS ASOCIACION CIVIL",
+  "transferenciaCuit": "30-71707922-8",
+  "datosDeEjemplo": false
 }

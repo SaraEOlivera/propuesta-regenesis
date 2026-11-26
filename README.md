@@ -195,7 +195,7 @@ La configuración está en `src/data/donacion.json` y se puede editar desde Page
 
 - `activa`: habilita el botón de Mercado Pago.
 - `mercadoPagoUrl`: Link de pago de Mercado Pago para aportes únicos.
-- `transferenciaAlias` / `transferenciaCvu` / `transferenciaTitular`: datos para transferencia directa.
+- `transferenciaAlias` / `transferenciaCbu` / `transferenciaBanco` / `transferenciaTitular` / `transferenciaCuit`: datos para transferencia directa.
 - `datosDeEjemplo`: muestra un aviso de que los datos de transferencia son provisionales. Se desactiva al cargar los datos reales.
 
 ### Mercado Pago
