@@ -260,7 +260,7 @@ Al guardar, Pages CMS hace un commit y el workflow de GitHub Actions publica el 
 ## Integración continua
 
 - GitHub Actions publica en GitHub Pages al hacer push a `master` y reconstruye a diario para actualizar el estado de las actividades.
-- El sitio se publica en **https://regenesis.com.ar/** con un dominio propio de GitHub Pages. El dominio se configura en **Settings → Pages → Custom domain** (requiere permiso de administrador del repositorio) y el archivo `public/CNAME` lo mantiene en cada publicación. El DNS del dominio apunta a GitHub Pages: registros A/AAAA en el dominio raíz y un CNAME de `www` a `regenesis-asociacion.github.io`.
+- El sitio se publica en **https://regenesis.com.ar/** con un dominio propio de GitHub Pages. Como la publicación se hace con un _workflow_ de GitHub Actions, el dominio se define únicamente en **Settings → Pages → Custom domain** (requiere permiso de administrador del repositorio); un archivo `CNAME` dentro del artefacto se ignora. El DNS lo administra NIC.ar: delegaciones con IPv4/IPv6 para el dominio raíz y para `www` (ese proveedor no permite un registro CNAME).
 - El workflow de CI corre en pull requests y pushes: formato, build y verificación de enlaces internos.
 - Dependabot revisa semanalmente las dependencias de npm y mensualmente las GitHub Actions.
 
