@@ -37,7 +37,7 @@ nvm use
 Clonar el repositorio:
 
 ```bash
-git clone https://github.com/SaraEOlivera/propuesta-regenesis.git
+git clone https://github.com/regenesis-asociacion/propuesta-regenesis.git
 ```
 
 Instalar las dependencias:
@@ -139,7 +139,7 @@ La página `/informacion` incluye una sección de materiales descargables. Los P
 - `primeros-pasos.pdf`
 - `prevencion.pdf`
 
-La sección **Materiales de orientación** y su enlace en el índice interno se muestran recién cuando existe al menos un PDF en `public/materiales/`. Mientras no haya ninguno, la sección se oculta para no mostrar tarjetas inactivas. Al subir un PDF con el nombre correspondiente, la próxima publicación del sitio lo habilita automáticamente como descarga, respetando el `base` configurado para GitHub Pages.
+La sección **Materiales de orientación** y su enlace en el índice interno se muestran recién cuando existe al menos un PDF en `public/materiales/`. Mientras no haya ninguno, la sección se oculta para no mostrar tarjetas inactivas. Al subir un PDF con el nombre correspondiente, la próxima publicación del sitio lo habilita automáticamente como descarga, respetando la ruta base configurada en Astro.
 
 ---
 
@@ -224,7 +224,7 @@ La sección `/actividades` se administra desde [Pages CMS](https://app.pagescms.
 
 1. Ingresar a [app.pagescms.org](https://app.pagescms.org) e iniciar sesión con GitHub.
 2. Instalar la GitHub App de Pages CMS en la cuenta que administra el repositorio.
-3. Abrir el repositorio `SaraEOlivera/propuesta-regenesis` y seleccionar la rama `master`.
+3. Abrir el repositorio `regenesis-asociacion/propuesta-regenesis` y seleccionar la rama `master`.
 4. En el menú lateral aparecerá la colección **Actividades**.
 
 ### Crear o editar una actividad
@@ -260,6 +260,7 @@ Al guardar, Pages CMS hace un commit y el workflow de GitHub Actions publica el 
 ## Integración continua
 
 - GitHub Actions publica en GitHub Pages al hacer push a `master` y reconstruye a diario para actualizar el estado de las actividades.
+- El sitio se publica en **https://regenesis.com.ar/** con un dominio propio de GitHub Pages. El dominio se configura en **Settings → Pages → Custom domain** (requiere permiso de administrador del repositorio) y el archivo `public/CNAME` lo mantiene en cada publicación. El DNS del dominio apunta a GitHub Pages: registros A/AAAA en el dominio raíz y un CNAME de `www` a `regenesis-asociacion.github.io`.
 - El workflow de CI corre en pull requests y pushes: formato, build y verificación de enlaces internos.
 - Dependabot revisa semanalmente las dependencias de npm y mensualmente las GitHub Actions.
 

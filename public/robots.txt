@@ -3,4 +3,4 @@ User-agent: *
 Allow: /
 
 # Sitemap generado por @astrojs/sitemap
-Sitemap: https://saraeolivera.github.io/propuesta-regenesis/sitemap-index.xml
+Sitemap: https://regenesis.com.ar/sitemap-index.xml

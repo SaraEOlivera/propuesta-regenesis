@@ -22,9 +22,9 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/SaraEOlivera/propuesta-regenesis.git"
+    "url": "https://github.com/regenesis-asociacion/propuesta-regenesis.git"
   },
-  "homepage": "https://saraeolivera.github.io/propuesta-regenesis/",
+  "homepage": "https://regenesis.com.ar/",
   "engines": {
     "node": ">=22.23.4"
   },

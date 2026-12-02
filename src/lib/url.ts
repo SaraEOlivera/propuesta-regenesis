@@ -2,9 +2,10 @@
  * Agrega el `base` configurado en Astro a una ruta interna.
  *
  * Astro no reescribe automáticamente los `<a href>` ni las referencias a archivos en
- * `public/`, así que, cuando el sitio se publica en un subdirectorio
- * (por ejemplo, los sitios de proyectos de GitHub Pages en `/propuesta-regenesis/`),
- * hay que agregarles manualmente el prefijo `import.meta.env.BASE_URL`.
+ * `public/`, así que, cuando el sitio se publica en un subdirectorio, hay que agregarles
+ * manualmente el prefijo `import.meta.env.BASE_URL`. Hoy el sitio se publica en la raíz
+ * (`https://regenesis.com.ar/`), pero el helper mantiene el comportamiento por si vuelve
+ * a publicarse bajo un subdirectorio.
  *
  * Las rutas de página se normalizan con barra final para que coincidan con el
  * canonical y el sitemap (GitHub Pages sirve `index.html` desde `/ruta/`).
@@ -14,9 +15,9 @@
  * `mailto:`/`tel:` se devuelven sin cambios.
  *
  * @example
- *   withBase('/quienes-somos') // -> '/propuesta-regenesis/quienes-somos/'
- *   withBase('/')             // -> '/propuesta-regenesis/'
- *   withBase('/favicon.png')  // -> '/propuesta-regenesis/favicon.png'
+ *   withBase('/quienes-somos') // -> '/quienes-somos/'
+ *   withBase('/')             // -> '/'
+ *   withBase('/favicon.png')  // -> '/favicon.png'
  *   withBase('https://x.com') // -> 'https://x.com' (sin cambios)
  */
 /**
